@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Countdown 💕</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0.7; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+.container {
+    padding: 30px 15px;
+    max-width: 500px;
+    margin: auto;
+}
+
+h1 {
+    font-size: 26px;
+}
+
+.countdown-box {
+    background: rgba(255,255,255,0.2);
+    padding: 20px;
+    border-radius: 20px;
+    margin-top: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(255,255,255,0.4);
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px #fff; }
+    to { box-shadow: 0 0 25px #fff; }
+}
+
+.timer {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.gallery {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.gallery img {
+    width: 105%;
+    height: 250x;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1><b>Happy 14th months of Love BABEHH!!!!</b> 💕</h1>
+
+    <div class="countdown-box">
+        <h3>Next Monthsary 💖</h3>
+        <div id="monthsary" class="timer"></div>
+    </div>
+
+    <div class="countdown-box">
+        <h3>Next Anniversary 💍</h3>
+        <div id="anniversary" class="timer"></div>
+    </div>
+
+    <div class="gallery">
+        <img src="pic1.jpg">
+        <img src="pic2.jpg">
+        <img src="pic3.jpg">
+        <img src="pic4.jpg">
+    </div>
+
+    <footer>Made with ❤️ just for you</footer>
+</div>
+
+<script>
+
+const relationshipStart = new Date(2024, 11, 24);
+
+function getNextMonthsary(now) {
+    let next = new Date(now.getFullYear(), now.getMonth(), relationshipStart.getDate());
+    if (now.getDate() >= relationshipStart.getDate()) {
+        next.setMonth(next.getMonth() + 1);
+    }
+    return next;
+}
+
+function getNextAnniversary(now) {
+    let next = new Date(now.getFullYear(), relationshipStart.getMonth(), relationshipStart.getDate());
+    if (now >= next) {
+        next.setFullYear(next.getFullYear() + 1);
+    }
+    return next;
+}
+
+function updateCountdown() {
+    const now = new Date();
+
+    const nextMonth = getNextMonthsary(now);
+    const nextAnn = getNextAnniversary(now);
+
+    function formatTime(diff) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    document.getElementById("monthsary").innerHTML =
+        formatTime(nextMonth - now);
+
+    document.getElementById("anniversary").innerHTML =
+        formatTime(nextAnn - now);
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 500);
+</script>
+
+</body>
+</html>
